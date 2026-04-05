@@ -1,0 +1,41 @@
+mode: 0
+distribute: False
+num_parallel_workers: 4
+device_target: "GPU"
+
+dataset: "tiny_imagenet"
+shuffle: True
+batch_size: 64
+drop_remainder: True
+
+image_resize: 64
+scale: [0.08, 1.0]
+ratio: [0.75, 1.333]
+hflip: 0.5
+interpolation: "bilinear"
+crop_pct: 0.875
+
+model: "resnet18"
+num_classes: 200
+pretrained: False
+ckpt_path: ""
+keep_checkpoint_max: 10
+ckpt_save_dir: "./ckpt"
+epoch_size: 50
+dataset_sink_mode: True
+amp_level: "O2"
+
+loss: "CE"
+label_smoothing: 0.0
+
+scheduler: "cosine_decay"
+min_lr: 0.00001
+lr: 0.01
+warmup_epochs: 5
+decay_epochs: 45
+
+opt: "momentum"
+momentum: 0.9
+weight_decay: 0.0001
+loss_scale: 1024
+use_nesterov: False
